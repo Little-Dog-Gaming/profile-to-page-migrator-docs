@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviewer Demonstration Archive - Profile to Page Migrator</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 4rem;
+    color: #1d2329;
+    background: #fdfdfb;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .4rem; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+  p { margin: 0 0 1rem; }
+  .meta { color: #5b6470; font-size: .92rem; }
+  ul, ol { padding-left: 1.35rem; }
+  li { margin: .4rem 0; }
+  a { color: #0b5d55; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 1rem; font-size: .95rem; }
+  th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #d9d5cc; vertical-align: top; }
+  th { font-weight: 600; }
+  .download { border: 1px solid #d9d5cc; border-radius: 6px; padding: .9rem 1rem; margin: 0 0 1.5rem; }
+  footer { border-top: 1px solid #d9d5cc; margin-top: 3rem; padding-top: 1rem; color: #5b6470; font-size: .9rem; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e6e1; background: #16191c; }
+    a { color: #7fd0c4; }
+    .meta, footer { color: #a2aab4; }
+    th, td, footer, .download { border-color: #2c3238; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Reviewer Demonstration Archive</h1>
+<p class="meta">For reviewers of Profile to Page Migrator &middot; Little Dog Gaming LLC</p>
+
+<p>A small, entirely synthetic archive for testing Profile to Page Migrator without uploading anyone's real
+Facebook data. Everything in it is fictional: the posts were written for this archive, the images are
+abstract shapes drawn in code, and the video was recorded from a canvas animation. It contains no real
+person's profile, archive, photographs or videos. Two invented chat messages are included only to show that
+private conversations are never offered as posts.</p>
+
+<div class="download">
+  <p><strong><a href="https://github.com/Little-Dog-Gaming/profile-to-page-migrator-docs/releases/download/reviewer-demo-v1/profile-to-page-migrator-demo-archive.zip">Download the demonstration archive</a></strong>
+  (ZIP, 25,831 bytes)</p>
+  <p class="meta">SHA-256: <code>657061849a7f78fc16bbaf90d169bdd4b25d239e45550a250d2870cc9e4fbac9</code></p>
+</div>
+
+<h2>How to use it</h2>
+<ol>
+  <li>Open the extension and choose or create a migration.</li>
+  <li>Go to <strong>Import</strong>.</li>
+  <li>Choose <strong>Choose ZIP file</strong> and select the archive. There is no need to unzip it first.</li>
+  <li>Press <strong>Import archive</strong>.</li>
+  <li>The extension opens <strong>Review</strong> when the import finishes.</li>
+</ol>
+<p>Importing, editing and reviewing all work offline. Only signing in and publishing need a connection, so
+this walkthrough can be completed without a Facebook account.</p>
+
+<h2>What the archive contains</h2>
+<p>It imitates the layout of a Facebook download: a <code>your_activity_across_facebook/posts/</code> folder
+with one JSON file and one HTML file, media beside them, and a <code>messages/inbox/</code> folder. The
+extension reports the format as <strong>mixed</strong>, which is what a download of this shape becomes.</p>
+
+<table>
+  <tr><th>#</th><th>Record</th><th>Type</th><th>Intended behaviour</th></tr>
+  <tr><td>1</td><td>Public text post, 4 Mar 2018</td><td>text</td><td><strong>Ready</strong> - approvable in bulk</td></tr>
+  <tr><td>2</td><td>Text post with no audience recorded, 14 Jul 2019</td><td>text</td><td><strong>Needs review</strong> - approve one at a time</td></tr>
+  <tr><td>3</td><td>Photo post, 21 Sep 2019</td><td>photo</td><td><strong>Ready</strong></td></tr>
+  <tr><td>4</td><td>Three photographs in one post, 2 May 2020</td><td>multi-photo</td><td><strong>Ready</strong></td></tr>
+  <tr><td>5</td><td>Video post, 11 Feb 2021</td><td>video</td><td><strong>Ready</strong></td></tr>
+  <tr><td>6</td><td>Link post with an authored message, 19 Aug 2021</td><td>link</td><td><strong>Ready</strong></td></tr>
+  <tr><td>7</td><td>A dated block with no text and no media, 30 Jan 2022</td><td>text</td><td><strong>Excluded</strong> until edited</td></tr>
+  <tr><td>8</td><td>A bare URL with no message</td><td>-</td><td><strong>Refused at import</strong> - never becomes a post</td></tr>
+</table>
+
+<p>One private conversation sits in <code>messages/inbox/</code>. It is not a post and must never appear in
+Review: private messages are excluded by design.</p>
+
+<h2>Expected results</h2>
+<p>After importing, Review should show exactly:</p>
+
+<table>
+  <tr><th>Figure</th><th>Value</th></tr>
+  <tr><td>Posts imported</td><td><strong>7</strong></td></tr>
+  <tr><td>Candidates</td><td><strong>6</strong></td></tr>
+  <tr><td>Awaiting decision</td><td><strong>6</strong></td></tr>
+  <tr><td>Excluded</td><td><strong>1</strong></td></tr>
+  <tr><td>Approved</td><td><strong>0</strong></td></tr>
+  <tr><td>Missing attachments</td><td><strong>0</strong></td></tr>
+</table>
+
+<p>The table lists the posts oldest first: 4 Mar 2018, 14 Jul 2019, 21 Sep 2019, 2 May 2020, 11 Feb 2021,
+19 Aug 2021, 30 Jan 2022. Row by row:</p>
+<ul>
+  <li>4 Mar 2018 - <strong>Ready</strong>, awaiting decision</li>
+  <li>14 Jul 2019 - <strong>Needs review</strong>, with the explanation that Facebook did not record who could see it</li>
+  <li>21 Sep 2019, 2 May 2020, 11 Feb 2021, 19 Aug 2021 - <strong>Ready</strong>, awaiting decision</li>
+  <li>30 Jan 2022 - <strong>Excluded</strong>, described as having no text and no media</li>
+</ul>
+
+<p>The <strong>Review</strong> filter offers Ready, Needs review, Excluded, Approved and Awaiting decision.
+Filtering to Excluded shows exactly one post; filtering to Ready shows five.</p>
+
+<h2>The eighth record is deliberately absent</h2>
+<p>A URL with no message is link metadata rather than something the person wrote, so it is not offered as a
+post. At import the extension reports it under the records that were not offered, with the explanation
+"A bare URL is link metadata, not an authored message." If you expect eight rows, seven is correct.</p>
+
+<h2>Exercising the edit path</h2>
+<ol>
+  <li>Filter <strong>Excluded</strong> and open the 30 Jan 2022 post with <strong>Inspect</strong>.</li>
+  <li>Choose <strong>Edit</strong>, type any text (for example "Added by the reviewer"), and save.</li>
+  <li>The post is re-checked and returns to <strong>Needs review</strong>; the Excluded count falls to zero.</li>
+  <li>Open it again and choose <strong>Approve</strong>: the Approved count becomes 1.</li>
+</ol>
+<p>The original text stays empty and is shown apart from your edit; nothing is overwritten.</p>
+
+<h2>Exclusion and navigation</h2>
+<ul>
+  <li><strong>Approve &amp; Next</strong> and <strong>Exclude &amp; Next</strong> move straight to the next post that still needs a decision.</li>
+  <li><strong>Exclude selected</strong> works on posts already approved, and <strong>Include in migration</strong> puts one back.</li>
+  <li><strong>Previous</strong> and <strong>Next</strong> only move between posts; they never change a decision.</li>
+</ul>
+
+<h2>What is not covered here</h2>
+<ul>
+  <li><strong>Publishing.</strong> Nothing in this archive is published as part of the demonstration. The extension
+      restricts publishing to one test Page while the release is in review, so a reviewer account normally
+      cannot publish at all.</li>
+  <li><strong>The video.</strong> A real, playable one-second clip recorded locally, included to exercise the video
+      path. Whether Facebook accepts a clip of that length is not claimed here.</li>
+  <li><strong>Photos.</strong> Abstract shapes drawn in code, not photographs, and recognisable as such.</li>
+</ul>
+
+<p><a href="index.html">Back to the documents</a></p>
+
+<footer>
+  <p>Little Dog Gaming LLC. These pages contain no cookies, no analytics and no external resources.</p>
+</footer>
+
+</body>
+</html>
