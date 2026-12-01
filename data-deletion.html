@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Deletion - Profile to Page Migrator</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    color: #1d2329;
+    background: #fdfdfb;
+  }
+  header { border-bottom: 1px solid #d9d5cc; margin-bottom: 1.75rem; padding-bottom: 1rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .4rem; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+  p, li { max-width: 44rem; }
+  ol, ul { padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
+  .meta { color: #5b6470; font-size: .92rem; margin: 0; }
+  .summary { background: #f2f6f2; border: 1px solid #cfdccf; border-radius: 6px; padding: .9rem 1.1rem; }
+  .summary h2 { margin-top: 0; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; word-break: break-all; }
+  footer { border-top: 1px solid #d9d5cc; margin-top: 3rem; padding-top: 1rem; color: #5b6470; font-size: .9rem; }
+  a { color: #0b5d55; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e6e1; background: #16191c; }
+    a { color: #7fd0c4; }
+    .meta, footer { color: #a2aab4; }
+    header, footer { border-color: #2c3238; }
+    .summary { background: #1b2320; border-color: #2f3d36; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Data Deletion - Profile to Page Migrator</h1>
+  <p class="meta">Effective: 1 December 2026 &middot; Published by Little Dog Gaming LLC</p>
+</header>
+
+<p>This page explains how to delete the information <strong>Profile to Page Migrator</strong> holds, and how
+to ask us for confirmation of what remains with us.</p>
+
+<div class="summary">
+  <h2>The short version</h2>
+  <ul>
+    <li>We do not hold an account or a profile for you. There is no stored record on our side to erase.</li>
+    <li>The information the extension holds is on your computer, and you remove it there.</li>
+    <li>Posts you have already published are Facebook posts. Deleting those is done on Facebook.</li>
+  </ul>
+</div>
+
+<h2>1. Delete the information held by the extension</h2>
+<p>This information is stored in your browser, in the extension's own local database. It is not visible to
+us and we cannot delete it for you.</p>
+
+<ol>
+  <li><strong>Delete a migration.</strong> Open the extension, go to <em>Connect &amp; Projects</em>, find the
+      migration under <em>Your migrations</em> and choose <strong>Delete this migration</strong>. Type the
+      project name and confirm with <strong>Delete permanently</strong>. This removes that project, its
+      imported posts, its photos, its run history and the record of what was approved to publish.</li>
+  <li><strong>Reset run history.</strong> In <em>Settings</em>, use <strong>Reset run history</strong> to clear
+      the records of migration runs that are no longer needed.</li>
+  <li><strong>Disconnect Facebook.</strong> In <em>Connect &amp; Projects</em>, choose
+      <strong>Disconnect</strong>. This forgets your access token immediately.</li>
+  <li><strong>Uninstall the extension</strong> if you want it gone entirely. Browsers remove an extension's
+      local storage when it is uninstalled. If you want certainty about what was stored, do steps 1 to 3
+      first, while you can still see it.</li>
+</ol>
+
+<h2>2. Revoke the extension's access to your Facebook account</h2>
+<p>Disconnecting in the extension stops it from using your token, but the authorization remains at Facebook
+until you remove it there:</p>
+<ol>
+  <li>Open Facebook and go to <em>Settings &amp; privacy &rarr; Settings &rarr; Apps and Websites</em>.</li>
+  <li>Find the application in the list of active apps and choose <strong>Remove</strong>.</li>
+</ol>
+<p>When you remove an app, Facebook sends us two different notifications, and only the second concerns
+deletion:</p>
+<ul>
+  <li>a <strong>deauthorization notification</strong>, which tells the service that the authorization has
+      been removed. Our service acknowledges it and stores nothing in response, because it holds no token
+      and no account data to act on;</li>
+  <li>a <strong>data deletion request</strong>, which asks the service for the address where a person can
+      request deletion. The service answers with a confirmation code and a link to this page, in the form
+      Facebook's documentation describes. It computes that code when asked and does not save it, so the
+      request leaves no record behind.</li>
+</ul>
+
+<h2>3. Ask us for confirmation</h2>
+<p>Our sign-in service holds no account, no profile, no token and no content of yours. The only records it
+creates are short-lived sign-in transactions, which contain one-way fingerprints of two random values rather
+than names or identifiers, and which stop being accepted ten minutes after they are created. You can ask us
+to confirm this in writing:</p>
+<ul>
+  <li><strong>By email:</strong> write to
+      <a href="mailto:admin@littledoggaming.com">admin@littledoggaming.com</a> with the subject
+      "Data deletion request". We will reply to confirm what we hold, which at present is nothing tied to
+      you.</li>
+  <li><strong>Through Facebook:</strong> after you remove the app, Facebook's deletion request is answered
+      with a code and a link of the form
+      <code>https://ldg-page-migrator-auth.dark-frog-ecca.workers.dev/data-deletion?code=&lt;code&gt;</code>.
+      The code is a twelve-character fingerprint derived from your Facebook user id when the request is
+      made; it is not stored, and it identifies nothing on its own.</li>
+  <li><strong>Directly:</strong> the same address, with or without a code, answers a plain request and states
+      the same position:
+      <code>https://ldg-page-migrator-auth.dark-frog-ecca.workers.dev/data-deletion</code>.</li>
+</ul>
+
+<h2>4. What we cannot delete for you</h2>
+<ul>
+  <li><strong>Posts already published to your Page.</strong> Those are Facebook posts now. Delete them on
+      Facebook or from your Page's content manager.</li>
+  <li><strong>Information in your browser profile that you have not removed.</strong> We have no access to
+      your computer. Steps 1 and 2 above are how you remove it.</li>
+  <li><strong>Routine connection records held by our providers.</strong> Cloudflare hosts the sign-in service
+      and GitHub hosts this page; each processes routine request information under its own terms and privacy
+      policy, and we neither control nor make claims about how long those providers keep it.</li>
+</ul>
+
+<h2>5. If you have already uninstalled the extension</h2>
+<p>Your browser will have removed the extension's local data along with it. There is nothing further to do on
+your computer. If you also want the authorization removed from your Facebook account, use step 2 above.</p>
+
+<h2>6. Contact</h2>
+<p>Little Dog Gaming LLC &middot;
+<a href="mailto:admin@littledoggaming.com">admin@littledoggaming.com</a>.
+See also the <a href="privacy.html">privacy policy</a>.</p>
+
+<footer>
+  <p>Profile to Page Migrator is published by Little Dog Gaming LLC.
+     <a href="index.html">Home</a> &middot; <a href="privacy.html">Privacy policy</a></p>
+</footer>
+
+</body>
+</html>
