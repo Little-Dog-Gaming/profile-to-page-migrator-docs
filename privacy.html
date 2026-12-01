@@ -185,8 +185,9 @@ want written confirmation, follow the steps on the <a href="data-deletion.html">
 <h2>8. How the data is protected</h2>
 <p>The extension talks only to Facebook's Graph API and to the sign-in service, over HTTPS, using fixed
 addresses. The access token is never placed in a URL, and it is removed from anything the activity log
-records. The extension cannot publish unless the destination Page is one it has been explicitly allowed to
-publish to. No system is perfectly secure, so keep your computer and browser profile protected with a
+records. The extension cannot publish to a Page unless your signed-in account can see that Page, may create
+content on it, and holds an access token that resolves to that same Page; those checks are repeated before
+each run. No system is perfectly secure, so keep your computer and browser profile protected with a
 password and current updates.</p>
 
 <h2>9. Changes to this policy</h2>
