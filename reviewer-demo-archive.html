@@ -23,7 +23,9 @@
   li { margin: .4rem 0; }
   a { color: #0b5d55; }
   code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
-  table { border-collapse: collapse; width: 100%; margin: 0 0 1rem; font-size: .95rem; }
+  .table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+  table { border-collapse: collapse; width: 100%; margin: 0; font-size: .95rem; }
+  @media (max-width: 30rem) { th, td { padding: .35rem .3rem; font-size: .9rem; } }
   th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #d9d5cc; vertical-align: top; }
   th { font-weight: 600; }
   .download { border: 1px solid #d9d5cc; border-radius: 6px; padding: .9rem 1rem; margin: 0 0 1.5rem; }
@@ -69,7 +71,7 @@ this walkthrough can be completed without a Facebook account.</p>
 with one JSON file and one HTML file, media beside them, and a <code>messages/inbox/</code> folder. The
 extension reports the format as <strong>mixed</strong>, which is what a download of this shape becomes.</p>
 
-<table>
+<div class="table-wrap"><table>
   <tr><th>#</th><th>Record</th><th>Type</th><th>Intended behaviour</th></tr>
   <tr><td>1</td><td>Public text post, 4 Mar 2018</td><td>text</td><td><strong>Ready</strong> - approvable in bulk</td></tr>
   <tr><td>2</td><td>Text post with no audience recorded, 14 Jul 2019</td><td>text</td><td><strong>Needs review</strong> - approve one at a time</td></tr>
@@ -79,7 +81,7 @@ extension reports the format as <strong>mixed</strong>, which is what a download
   <tr><td>6</td><td>Link post with an authored message, 19 Aug 2021</td><td>link</td><td><strong>Ready</strong></td></tr>
   <tr><td>7</td><td>A dated block with no text and no media, 30 Jan 2022</td><td>text</td><td><strong>Excluded</strong> until edited</td></tr>
   <tr><td>8</td><td>A bare URL with no message</td><td>-</td><td><strong>Refused at import</strong> - never becomes a post</td></tr>
-</table>
+</table></div>
 
 <p>One private conversation sits in <code>messages/inbox/</code>. It is not a post and must never appear in
 Review: private messages are excluded by design.</p>
@@ -87,7 +89,7 @@ Review: private messages are excluded by design.</p>
 <h2>Expected results</h2>
 <p>After importing, Review should show exactly:</p>
 
-<table>
+<div class="table-wrap"><table>
   <tr><th>Figure</th><th>Value</th></tr>
   <tr><td>Posts imported</td><td><strong>7</strong></td></tr>
   <tr><td>Candidates</td><td><strong>6</strong></td></tr>
@@ -95,7 +97,7 @@ Review: private messages are excluded by design.</p>
   <tr><td>Excluded</td><td><strong>1</strong></td></tr>
   <tr><td>Approved</td><td><strong>0</strong></td></tr>
   <tr><td>Missing attachments</td><td><strong>0</strong></td></tr>
-</table>
+</table></div>
 
 <p>The table lists the posts oldest first: 4 Mar 2018, 14 Jul 2019, 21 Sep 2019, 2 May 2020, 11 Feb 2021,
 19 Aug 2021, 30 Jan 2022. Row by row:</p>
