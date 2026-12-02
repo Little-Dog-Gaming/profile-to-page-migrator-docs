@@ -16,16 +16,22 @@
     background: #fdfdfb;
   }
   h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .4rem; }
+  h2 { font-size: 1.2rem; margin: 2.5rem 0 .6rem; }
+  h3 { font-size: 1rem; margin: 1.5rem 0 .4rem; }
   p { margin: 0 0 1rem; }
   .meta { color: #5b6470; font-size: .92rem; }
-  ul { padding-left: 1.25rem; }
+  ul, ol { padding-left: 1.25rem; }
   li { margin: .5rem 0; }
   a { color: #0b5d55; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; overflow-wrap: anywhere; }
+  .package { border: 1px solid #d9d5cc; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; }
+  .package .file { font-weight: 600; }
   footer { border-top: 1px solid #d9d5cc; margin-top: 3rem; padding-top: 1rem; color: #5b6470; font-size: .9rem; }
   @media (prefers-color-scheme: dark) {
     body { color: #e8e6e1; background: #16191c; }
     a { color: #7fd0c4; }
     .meta, footer { color: #a2aab4; }
+    .package { border-color: #2c3238; }
     footer { border-color: #2c3238; }
   }
 </style>
@@ -49,6 +55,37 @@ publishes only the posts you approve, in the order they were originally written.
 
 <p>For reviewers testing the extension, there is also a
 <a href="reviewer-demo-archive.html">synthetic demonstration archive</a> with instructions and expected results.</p>
+
+<h2 id="reviewer-package">Reviewer extension package</h2>
+
+<p>The current build, for reviewers testing the extension before a store listing is available. This is the
+same package that was verified for release; it is not a rebuilt or modified copy.</p>
+
+<div class="package">
+  <p class="file"><a href="https://github.com/Little-Dog-Gaming/profile-to-page-migrator-docs/releases/download/reviewer-extension-rc4/profile-to-page-migrator-1.0.0-rc.4-edge.zip">profile-to-page-migrator-1.0.0-rc.4-edge.zip</a></p>
+  <p class="meta">Version 1.0.0-rc.4 &middot; 198,200 bytes &middot; Microsoft Edge (also loads in Chrome)<br>
+  SHA-256 <code>816fc3166f7ddef138a3a96656e1b9d1a51294aafdab46cb1868a2782d07dc96</code></p>
+  <p class="meta">Release page: <a href="https://github.com/Little-Dog-Gaming/profile-to-page-migrator-docs/releases/tag/reviewer-extension-rc4">reviewer-extension-rc4</a></p>
+</div>
+
+<h3>Installing it in Microsoft Edge</h3>
+
+<ol>
+  <li>Download the ZIP and unzip it to a folder you will keep, for example
+      <code>Documents\profile-to-page-migrator-1.0.0-rc.4</code>. Work from the unzipped folder, not from
+      inside the ZIP.</li>
+  <li>Open <code>edge://extensions</code> in a new tab.</li>
+  <li>Turn on <strong>Developer mode</strong> (the switch at the bottom left of the page).</li>
+  <li>Click <strong>Load unpacked</strong> and choose the unzipped folder - the one that contains
+      <code>manifest.json</code>.</li>
+  <li>Profile to Page Migrator opens in its own tab. Keep the folder where it is: Edge loads the extension
+      from that folder every time it starts.</li>
+</ol>
+
+<p class="meta">Because this copy is loaded in developer mode rather than installed from a store, Edge shows it
+with the usual developer-mode note; that is expected. The extension's fixed identity, derived from the key in
+its manifest, is <code>lgpdlepclemgdhjnfjnnbledninmeace</code>. What it can reach is listed in the
+<a href="privacy.html">privacy policy</a>: Facebook's Graph API and the sign-in service, nothing else.</p>
 
 <p>Questions: <a href="mailto:admin@littledoggaming.com">admin@littledoggaming.com</a>.</p>
 
